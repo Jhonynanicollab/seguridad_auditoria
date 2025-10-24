@@ -37,7 +37,7 @@ const StatusChip = ({ status, count }) => {
       bgColor: alpha(theme.palette.error.main, 0.1),
       icon: "❌",
     },
-    tarde: {
+    tardanza: {
       color: theme.palette.warning.main,
       bgColor: alpha(theme.palette.warning.main, 0.1),
       icon: "⏰",
@@ -66,9 +66,8 @@ const StudentRow = ({ record }) => {
   const statusColor = {
     presente: theme.palette.success.main,
     ausente: theme.palette.error.main,
-    tarde: theme.palette.warning.main,
+    tardanza: theme.palette.warning.main,
   };
-
   return (
     <Stack
       direction="row"
@@ -101,8 +100,10 @@ const StudentRow = ({ record }) => {
             width: 36,
             height: 36,
             borderRadius: "50%",
-            backgroundColor: alpha(statusColor[record.status], 0.1),
-            color: statusColor[record.status],
+            backgroundColor:
+              alpha(statusColor[record?.status], 0.1) ??
+              theme.palette.grey[300],
+            color: statusColor[record?.status] ?? theme.palette.grey[600],
           }}
         >
           <PersonIcon fontSize="small" />
@@ -138,7 +139,6 @@ const AttendanceHistory = () => {
   const handleChange = (panel) => (event, isExpanded) => {
     setExpanded(isExpanded ? panel : false);
   };
-
   if (loading) {
     return (
       <Box
